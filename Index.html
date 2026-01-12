@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>VHSL PICKS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>VHSL PICKS</h1>
+<button id="loginBtn">Login Anonymously</button>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBoESbnOofJLIj6do4ZKhkw5EXbuvqb1EY",
+    authDomain: "vhsl-picks-920da.firebaseapp.com",
+    projectId: "vhsl-picks-920da",
+    storageBucket: "vhsl-picks-920da.firebasestorage.app",
+    messagingSenderId: "785500745170",
+    appId: "1:785500745170:web:bef0abaa63bb2abd4e2c0b"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  document.getElementById("loginBtn").onclick = async () => {
+    const userCred = await signInAnonymously(auth);
+    await setDoc(doc(db, "users", userCred.user.uid), {
+      role: "user",
+      balance: 0
+    });
+    alert("Logged in!");
+  };
+</script>
+
+</body>
+</html>
